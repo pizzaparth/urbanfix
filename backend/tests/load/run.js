@@ -1,4 +1,4 @@
-// Load test (feedback/action.md, C5). Free tools only: autocannon and an in-memory
+// Load test. Free tools only: autocannon and an in-memory
 // MongoDB. Seeds N complaints, starts the API in a child process and measures four
 // scenarios. Results go to tests/load/results/<timestamp>.json with the hardware.
 //

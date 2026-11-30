@@ -34,8 +34,8 @@ Then set `AI_SERVICE_URL=http://127.0.0.1:8000` in `backend/.env`.
 
 ## Thresholds
 
-`thresholds.json` holds τ per category. All three are 0.25, the value in the submitted
-paper, until the τ sweep (feedback/action.md, A4) picks per-category values.
+`thresholds.json` holds τ per category, chosen on validation data by `ai_model/scripts/complaint_eval.py`:
+the largest τ on 0.05 to 0.90 that flags at most 20 % of valid validation complaints.
 `TAU_<CATEGORY>` environment variables override single values.
 
 ## Tests

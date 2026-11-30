@@ -78,3 +78,7 @@ analysis/privacy/data/
 
 # IEEE Access LaTeX template (fonts and logos from ieeeaccess.ieee.org; not redistributed)
 paper/urbanfix_ieee_access_rev1/template/
+
+# Peer review material: kept local, never published
+feedback/
+response/

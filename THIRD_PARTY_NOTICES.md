@@ -62,5 +62,5 @@ CC BY 4.0. See `ai_service/tests/fixtures/README.md`.
 `paper/` and `docs/project_report/` hold the submitted paper and the course
 reports. Some of their older figures contain dataset photos from sources that
 this revision no longer uses. These figures are replaced or removed in the
-revised paper (see `feedback/action.md`, phase 5a). Until then, use them only as
+revised paper. Until then, use them only as
 a record of the submitted version.

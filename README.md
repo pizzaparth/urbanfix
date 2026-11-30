@@ -193,7 +193,7 @@ Splits are grouped by source photo (file-name stems plus near-duplicate image ha
 
 ### Models and results
 
-The weights in `ai_model/weights/` are the 2026 models, trained on the splits above (phase 3 of `feedback/action.md`): YOLOv8n for each category, the pothole model trained on RDD2022 including Indian roads (box detector, because RDD2022 has boxes only), litter as segmentation, graffiti as box detection. Their test-set results with 95 % confidence intervals, the baselines (YOLO11n, RT-DETR-l) and the complaint-level screening rates are generated into `ai_model/results/phase3_summary.md`. The models of the submitted paper are in the git history.
+The weights in `ai_model/weights/` are the 2026 models, trained on the splits above: YOLOv8n for each category, the pothole model trained on RDD2022 including Indian roads (box detector, because RDD2022 has boxes only), litter as segmentation, graffiti as box detection. Their test-set results with 95 % confidence intervals, the baselines (YOLO11n, RT-DETR-l) and the complaint-level screening rates are generated into `ai_model/results/phase3_summary.md`. The models of the submitted paper are in the git history.
 
 Training settings: 640 x 640 images, batch 16, COCO-pretrained, at most 40 epochs with early stopping after 10, Ultralytics default optimiser and augmentation. Each category's threshold τ is in `ai_service/thresholds.json`, chosen on validation data by a written rule.
 
@@ -322,7 +322,7 @@ Every number in the revised paper comes from a file that a script wrote. The res
 ./reproduce.sh paper      # the revised paper's numbers and tables, checked against the committed ones
 ```
 
-Retraining needs the datasets and a GPU. The free route (laptop plus Google Colab) and the order of the scripts are in [`ai_model/README.md`](./ai_model/README.md) and phase 3 of [`feedback/action.md`](./feedback/action.md). All runs use seed 0.
+Retraining needs the datasets and a GPU. The free route (laptop plus Google Colab) and the order of the scripts are in [`ai_model/README.md`](./ai_model/README.md). All runs use seed 0.
 
 ## Documentation
 

@@ -10,7 +10,7 @@
 #   ./reproduce.sh all       tables, then privacy
 #
 # Training and evaluating the models needs the datasets and a GPU. That pipeline is
-# described in ai_model/README.md and feedback/action.md (phase 3); its outputs are
+# described in ai_model/README.md; its outputs are
 # the JSON files that "tables" reads.
 #
 # PY selects the Python interpreter (default python3, 3.10 or later). "tables" and

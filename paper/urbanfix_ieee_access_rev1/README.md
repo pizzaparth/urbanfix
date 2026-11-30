@@ -41,3 +41,18 @@ with it.
 Two fixes in `main.tex` make the class work with TikZ: the class redefines the TeX primitive
 `\year`, which TikZ needs while loading, and pgf drops the page resource that holds the class's
 PANTONE spot colour, so `accessblue` is redefined with the same CMYK values.
+
+## Highlighted copy for the reviewers
+
+IEEE Access asks for the revised manuscript with the changes highlighted in yellow.
+`scripts/highlight_changes.py` compares the words of the submitted PDF
+(`../urbanfix_ieee_access/UrbanFix_IEEE_Access_with_Bios.pdf`) with the revised PDF and adds a
+yellow highlight annotation over every new or changed word, without re-typesetting the paper.
+Deleted text is not shown. It needs PyMuPDF (`pip install pymupdf`):
+
+```bash
+python paper/urbanfix_ieee_access_rev1/scripts/highlight_changes.py
+```
+
+It writes `UrbanFix_IEEE_Access_rev1_highlighted.pdf`. Run it again after any change to the
+revised PDF.

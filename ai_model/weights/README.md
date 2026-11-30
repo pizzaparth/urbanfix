@@ -34,4 +34,4 @@ The training data is CC BY 4.0, which requires attribution:
 
 `v2/` holds the weights of every phase 3 run (12 runs, about 320 MB). It is
 git-ignored because of its size. Rebuild it from the split lists with
-`scripts/train.py`, as described in `feedback/action.md`, phase 3.
+`scripts/train.py`, as described in `ai_model/README.md`.

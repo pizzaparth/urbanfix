@@ -1,6 +1,6 @@
 # Datasets: provenance, licences and decisions
 
-This file answers Reviewer 2 (iv) and records actions D1 to D4 of `feedback/action.md`.
+This file records the provenance and licence of every dataset, and the split procedure.
 Every dataset below was checked on 2026-11-24 to 26 against its publisher page or API.
 A dataset may train a model only if it meets all five criteria of Eq. (1):
 public, localised labels, street-level images, documented provenance (a named
@@ -96,4 +96,4 @@ Download scripts: `scripts/fetch_rdd2022.py` and `scripts/fetch_taco_unofficial.
 and STORM come from `notebooks/00_download_datasets.ipynb`.
 
 Measured numbers are in `results/split_audit_old.json` (old splits) and `results/split_report.json`
-(new splits); see the summary in `feedback/action.md`, section 10a.
+(new splits).

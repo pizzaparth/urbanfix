@@ -289,7 +289,7 @@ def linkage() -> None:
     m(name("chi medium"), thousands(d["subsamples"]["requests"]["medium"]))
     m(name("chi sample wards"), d["subsamples"]["wards"])
     m(name("chi k"), d["k"])
-    short = {"A": "Submitted projection", "B": "Day filed, day closed", "C": "Week filed, days to close",
+    short = {"A": "Day filed, day closed, exact time", "B": "Day filed, day closed", "C": "Week filed, days to close",
              "D": "Week, resolution band", "E": "Month, resolution band", "F": "Month only",
              "G": "Quarter, resolution band", "H": "Quarter only (released)"}
     rows = []
@@ -330,7 +330,7 @@ def linkage() -> None:
 # ---------------------------------------------------------------- tests (JUnit reports)
 def tests() -> None:
     groups = OrderedDict([
-        ("api.test.js", "Intake, workflow guards, scope (the 16 submitted tests), admin status control, ward monitoring"),
+        ("api.test.js", "Intake, workflow guards, scope, admin status control, ward monitoring"),
         ("otp.test.js", "OTP brute force, single use, rate limits"),
         ("concurrency.test.js", "Simultaneous transitions and export quotas"),
         ("audit.test.js", "Hash-chained audit log"),
