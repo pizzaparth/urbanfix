@@ -980,6 +980,45 @@ Two tests were added, and the paper states that administrators use the same tran
 - R1.2 asks to compare staff decisions with and without AI. This was not done, because there was no deployment. The paper gives a simulation and states the limitation.
 - R2 (v) archive DOI: phase 5b.
 
+### Phase 7, response letter: done on 2026-11-30
+
+**Format.** The letter follows the IEEE Access template the user supplied (`response/* IEEE-Access-Response-to-Reviewers-template-6.26.23.docx`). Its paragraphs, fonts, colours, green concern headings and the rule between concerns are copied unchanged. `response/build_response_letter.py` writes `response/UrbanFix_Response_to_Reviewers.docx`. The PDF (`response/UrbanFix_Response_to_Reviewers.pdf`, 10 pages, A4) was exported with Pages, because LibreOffice and Word are not installed.
+
+**Structure.** 18 concerns, each with the reviewer's comment, an author response and an author action pointing to sections, tables, figures and equations of the revision:
+- Reviewer 1: comments 1 to 3, then Q2 (technical soundness) and Q4 (references).
+- Reviewer 2: (i) to (viii) as Concerns 1 to 8, then Q1 (contribution), Q2 (items 1 to 6 and the two unnumbered items), Q3 (comprehensiveness), Q4 (references) and Q5 (remove [37], [16], [18]).
+
+Plan items P13 and J1 to J12 are covered. Every result number is copied from the revised PDF, whose numbers are generated from the result files. Code constants (OTP: 6 digits, 5 attempts, 3 codes per email per 15 minutes) were read from `backend/utils/otp.js` and `backend/middleware/rateLimits.js`.
+
+**Decisions.**
+
+| Decision | Why |
+|---|---|
+| The letter discloses nothing the reviewers did not ask about (user decision, 2026-11-30): the audit findings F4 to F8, F10, F28 and F30 and the "submitted code had ..." sentences were removed | Answers stay on the reviewers' points; the revised paper itself describes the current behaviour. |
+| The letter does not mention that YOLOv8s and seeds 1 and 2 were dropped | The reviewers did not ask for them. The single seed is stated (R2 Concern 1). |
+| Signed "Parth Pancholi et al." | Kept by the user, who may change it later. |
+| Template's closing "Note" on reviewer-suggested references was left out | It is guidance to authors, like "(please list here)". |
+
+**Placeholder (yellow, fill in on submission).** Original manuscript ID. The release and DOI placeholders were replaced in 5b by the GitHub release v1.0.0.
+
+**Open.** The template letter lists a "Highlighted PDF" of the changes. It does not exist yet; a latexdiff of the submitted and revised `main.tex` would produce it.
+
+### Phase 5b, release: done on 2026-11-30 (GitHub tag instead of Zenodo)
+
+**Decision (user, 2026-11-30).** No Zenodo archive. Reviewer 2 (v) asked to release the code, tests and splits, which the public repository already does. A GitHub release tag gives a fixed snapshot that matches the paper. Zenodo can still be added later, for example for the camera-ready version.
+
+| Plan item (5b) | Outcome |
+|---|---|
+| 1. Delete the figures with Kaggle photos | Not done. The gate existed for the permanent archive; the figures stay in the submitted-paper folders only. |
+| 2. Chicago 311 extract in the archive | Not applicable. The fetch script records the checksum. |
+| 3. `CITATION.cff` | `version: "1.0.0"`, `date-released: "2026-11-30"`; no DOI. |
+| 4. Tag and archive | Release `v1.0.0` on GitHub. |
+| 5. Paper statement | `\archiveDOI` replaced by `\releaseURL`: the Code and Data Availability section names the repository and says release v1.0.0 is the version described in the paper. PDF rebuilt (18 pages); `./reproduce.sh paper` passes. |
+
+The response letter (R2 Concern 5) cites the repository and the release URL. `response/` (letter, build script, IEEE templates) is kept local and untracked: it quotes the reviewers and is a submission file.
+
+If the paper changes after this release, tag `v1.0.1` and update `\releaseURL` and `CITATION.cff`.
+
 ## 11. Done checklist
 
 - [x] No source photo appears in two splits (script output saved in `ai_model/results/split_report.json`).
@@ -1000,6 +1039,6 @@ Two tests were added, and the paper states that administrators use the same tran
 - [x] One glossary for stage counts used everywhere (Table III, phase 6).
 - [x] Fairness subsection with the measured geographic gap (phase 6).
 - [x] All new references checked against Crossref or the official source (phase 6).
-- [ ] Public repository with a Zenodo DOI and a data availability statement. (5a done 2026-11-27: licences, notices, image audit, `reproduce.sh`; DOI and statement in 5b.)
+- [x] Public repository and a data availability statement. (5b done 2026-11-30 as a GitHub release tag, v1.0.0; Zenodo skipped by user decision.)
 - [x] Title and claims say "AI-assisted", "auditable", "pseudonymised" (phase 6).
-- [ ] Response letter answers every numbered comment.
+- [x] Response letter answers every numbered comment (phase 7, 2026-11-30; only the manuscript ID is left as a placeholder).

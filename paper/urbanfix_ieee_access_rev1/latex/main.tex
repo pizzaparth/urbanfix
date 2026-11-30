@@ -39,7 +39,7 @@
 \newcommand{\part}{\tikz[baseline=-0.6ex]{\draw[markink,line width=0.5pt] (0,0) circle (2.1pt);\fill[markink] (0,-2.1pt) arc (-90:90:2.1pt) -- cycle;}}
 \newcommand{\no}{\tikz[baseline=-0.6ex]\draw[markline,line width=0.5pt] (0,0) circle (2.1pt);}
 \newcommand{\repoURL}{\url{https://github.com/pizzaparth/urbanfix}}
-\newcommand{\archiveDOI}{[Zenodo DOI to be added on acceptance]}
+\newcommand{\releaseURL}{\url{https://github.com/pizzaparth/urbanfix/releases/tag/v1.0.0}}
 
 \begin{document}
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
@@ -704,7 +704,7 @@ UrbanFix takes a civic complaint from the citizen's photo to a recorded repair u
 
 \section*{Code and Data Availability}
 
-The source code (MIT licence), the model weights (AGPL-3.0, as they are fine-tuned from Ultralytics weights), the split lists, the result files, the test reports and the scripts that generate every table and figure of this paper are available at \repoURL{} and archived at \archiveDOI. Dataset images are not redistributed; the repository contains scripts that download them from their publishers (Table~\ref{tab:t5}), and the Chicago 311 extract is fetched from the City of Chicago Data Portal by a script that records its checksum. No real complaint data exists, because the system has not been deployed.
+The source code (MIT licence), the model weights (AGPL-3.0, as they are fine-tuned from Ultralytics weights), the split lists, the result files, the test reports and the scripts that generate every table and figure of this paper are available at \repoURL{}; release v1.0.0 (\releaseURL) is the version described in this paper. Dataset images are not redistributed; the repository contains scripts that download them from their publishers (Table~\ref{tab:t5}), and the Chicago 311 extract is fetched from the City of Chicago Data Portal by a script that records its checksum. No real complaint data exists, because the system has not been deployed.
 
 \clearpage
 \begin{thebibliography}{00}

@@ -3,6 +3,8 @@ message: "If you use this software, please cite it as below."
 title: "UrbanFix: civic complaint platform with AI-assisted photo triage, a public registry and pseudonymised research access"
 type: software
 license: MIT
+version: "1.0.0"
+date-released: "2026-11-30"
 repository-code: "https://github.com/pizzaparth/urbanfix"
 authors:
   - family-names: Pancholi
