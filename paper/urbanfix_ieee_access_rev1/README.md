@@ -19,7 +19,7 @@ No number from a result is typed into `main.tex`. They come from macros in
 
 `scripts/make_figures.py` draws the result figures (`fig_tau.pdf`, `fig_geo.pdf`,
 `fig_curves.pdf`, `fig_errors.jpg`, `fig05.pdf`) and, with `--examples`, `fig10.jpg` and the
-graphical abstract. Figs. 3, 6 and 7 are TikZ (`latex/tikz/`). Fig. 4 is drawn by
+graphical abstract. Figs. 3, 6 and 7 and the top strip of Fig. 13 are TikZ (`latex/tikz/`). Fig. 4 is drawn by
 `ai_model/scripts/fig_dataset_screening.py`.
 
 ```bash

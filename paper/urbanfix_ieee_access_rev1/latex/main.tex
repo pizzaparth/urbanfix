@@ -499,6 +499,7 @@ We report precision $P=TP/(TP+FP)$, recall $R=TP/(TP+FN)$ and the average precis
 \noindent computed as in PASCAL VOC \cite{b54} and COCO \cite{b55}: mAP50 at IoU 0.5 and mAP50--95 averaged over IoU 0.50 to 0.95, on the held-out test split. Intervals are 95\,\% bootstrap percentile intervals over test images with \nBootstrap{} resamples \cite{b59}; rates have Wilson intervals \cite{b60}. CPU latency is the mean time per image over 40 test images, one image at a time with PyTorch's default threading, on an idle Apple M5 laptop.
 
 \subsection{Complaint-Level Screening}
+\label{sec:screening}
 
 The model flags complaints, so we evaluate it on complaints as well as on images. A synthetic complaint is 1, 2 or 3 photos drawn uniformly (seed 0) from one set, each photo used once, and it is flagged when $s^{*}<\tau_k$ (Eq.~\ref{eq:flag}). Valid complaints are built from test photos that show the defect; wrong-category complaints from the other categories' test photos; unrelated complaints from a seeded sample of COCO 2017 validation photos \cite{b55}, leaving out, for litter, photos with a bottle, cup or wine glass; and for potholes, also road photos from RDD2022 without a pothole. The threshold of each category is chosen on validation data only (the category's validation split, the other categories' validation splits and half of the COCO sample):
 \begin{equation}
@@ -558,7 +559,7 @@ Category & Model & Box mAP50 & $\tau_k$ & Valid & Wrong-category & Unrelated & C
 \end{tabular}
 \end{table*}
 
-\subsection{Complaint-Level Screening}
+\subsection{Complaint-Level Screening}\label{sec:complaints}
 
 Table~\ref{tab:t10} gives the screening rates of the deployed models, and Fig.~\ref{fig:f12} shows how $\tau_k$ was chosen. At the chosen thresholds, \nFlagMin\,\% to \nFlagMax\,\% of valid complaints are flagged, so a supervisor looks again at roughly one valid complaint in four to nine. In exchange, wrong-category photos pass in \nGraffitiWrong\,\% (graffiti) to \nLitterWrong\,\% (litter) of complaints. With a single threshold $\tau=0.25$ for every category, fewer valid complaints are flagged (\nPotholeFlagTwentyfive\,\% for potholes), but \nLitterUnrelatedTwentyfive\,\% of unrelated litter complaints and \nGraffitiUnrelatedTwentyfive\,\% of unrelated graffiti complaints pass: for litter and graffiti that threshold was close to useless as a screen. Litter remains the weakest category for unrelated photos. The pothole model flags \nPotholeFlag\,\% of valid test complaints, more than the \nMaxFalseFlagRule\,\% the rule allowed on validation data, so the rule's bound does not carry over exactly from validation to test.
 
@@ -586,7 +587,9 @@ Category & $\tau$ & Valid flagged & Wrong-category passed & Unrelated passed & R
 
 To see what these rates mean for a supervisor, we simulated 100 complaints with an assumed share of invalid ones split evenly between wrong-category and unrelated photos. With 10\,\% invalid, the pothole model flags \nPotholeSimFlagged{} of 100 complaints, of which \nPotholeSimValidFlagged{} are valid, and lets \nPotholeSimInvalidPassed{} invalid complaints through unflagged; for litter the figures are \nLitterSimFlagged, \nLitterSimValidFlagged{} and \nLitterSimInvalidPassed, and for graffiti \nGraffitiSimFlagged, \nGraffitiSimValidFlagged{} and \nGraffitiSimInvalidPassed. This is a simulation with an assumed invalid share, not a measurement of staff decisions; a study of supervisors with and without the model is future work.
 
-Fig.~\ref{fig:f10} shows one example per category, chosen by rule: among the valid test photos that pass $\tau_k$, the one whose $s^{*}$ is the median. Fig.~\ref{fig:f13} shows the errors. The top row of each panel holds the four valid test photos with the lowest $s^{*}$, which the model flags. The bottom row holds the four wrong-category or unrelated photos with the highest $s^{*}$, which pass; the detection that made them pass is drawn in red. COCO photos whose licence does not allow reuse in this paper (non-commercial, no-derivatives or share-alike) are shown as grey tiles with their COCO id. The black lower halves of two graffiti photos are in the published STORM files (Table~\ref{tab:t5}).
+Fig.~\ref{fig:f10} shows one example per category, chosen by rule: among the valid test photos that pass $\tau_k$, the one whose $s^{*}$ is the median. Fig.~\ref{fig:f13} shows the errors and where they come from. Its top strip is the scoring step of Fig.~\ref{fig:f6} applied to one test photo: the deployed model of the category returns boxes, $s^{*}$ is the highest confidence, and the photo is flagged when $s^{*}<\tau_k$. Two kinds of error follow. A valid photo is flagged although it shows the defect, and a wrong-category or unrelated photo passes. Each row of the figure belongs to one category. On the left are the two valid test photos with the lowest $s^{*}$, with the labelled defect in green; on the right are the two wrong-category or unrelated photos with the highest $s^{*}$, with the detection that made them pass in red. Only photos whose licence allows reuse in this paper are candidates. COCO photos under non-commercial, no-derivatives or share-alike licences are skipped, and the result files of the error analysis list each skipped photo that scored higher, with its COCO id. For litter, every unrelated photo above the two shown is skipped for this reason, so both passed litter examples are graffiti photos.
+
+For potholes, (a) is a shallow worn patch on coarse asphalt with no clear edge or shadow, and (b) is a small pothole far ahead on the dusty road shoulder. Both lack the dark, sharp-edged hollow that most training potholes show. The passed photos are from the litter set: a ring-shaped hole dug in beach sand (c) and a small scrap lying on grass (d). The model takes a dark, rounded patch on the ground for a pothole. For litter, (e) and (f) each show one small object half hidden in sand, beside a plant and among ripples, with colours close to the sand. The passed photos are graffiti photos: the model boxes a whole red cabinet carrying marker writing (g) and a plant pot standing on a pavement (h), that is, a man-made object standing on its own. The black lower half of (g) is in the published STORM file (Table~\ref{tab:t5}). For graffiti, (i) is a scribble across a rusty parking sign and (j) is two thin strokes on window grilles; both are small marks that blend into the pattern of the surface. The passed photos are the skis and poles of a skier (k), a COCO photo under CC BY 2.0, and the printed text of a leaflet lying on soil (l), from the litter set: dark lines and lettering on a light surface look like a tag to the model.
 
 \begin{figure*}[!t]
 \centering
@@ -595,10 +598,11 @@ Fig.~\ref{fig:f10} shows one example per category, chosen by rule: among the val
 \label{fig:f10}
 \end{figure*}
 
-\begin{figure*}[!p]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=0.82\textwidth]{figs/fig_errors.jpg}
-\caption{Error analysis of the deployed models. In each panel, top: the four valid test photos with the lowest $s^{*}$ (flagged at $\tau_k$); bottom: the four wrong-category or unrelated photos with the highest $s^{*}$ (passed), with the passing detection in red. Grey tiles stand for COCO photos whose licence does not allow reproduction here.}
+\resizebox{\textwidth}{!}{\input{tikz/fig13_error_pipeline}}\\[2mm]
+\includegraphics[width=0.78\textwidth]{figs/fig_errors.jpg}
+\caption{Error analysis of the deployed models. Top: how each test photo is scored; it is flagged when $s^{*}<\tau_k$ (Eq.~\ref{eq:flag}). Below, one row per category. Left, (a), (b), (e), (f), (i), (j): the two valid test photos with the lowest $s^{*}$, flagged, with the labelled defect in green. Right, (c), (d), (g), (h), (k), (l): the two wrong-category or unrelated photos with the highest $s^{*}$ among those whose licence allows reuse, passed, with the passing detection in red. Each tile gives the photo's kind, $s^{*}$ and $\tau_k$; Section~\ref{sec:complaints} explains each photo.}
 \label{fig:f13}
 \end{figure*}
 

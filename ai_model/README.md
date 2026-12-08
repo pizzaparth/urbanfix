@@ -66,7 +66,7 @@ scripts/rescore_colab.sh <run> ...        # re-evaluate and re-score other Colab
 python scripts/evaluate.py                # test and external sets once, bootstrap 95 % CIs, CPU latency
 python scripts/score_images.py            # highest confidence per image, as the vision service computes it
 python scripts/complaint_eval.py --tag <run>   # tau rule, complaint-level rates, fairness, workload
-python scripts/error_examples.py --tag <run>   # A6 figure
+python scripts/error_examples.py --tag <run>   # A6 figure (2 flagged + 2 passed photos; --n to change)
 python scripts/summarize.py               # results/phase3_summary.md, built only from the result files
 ```
 

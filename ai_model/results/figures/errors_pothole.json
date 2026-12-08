@@ -5,6 +5,7 @@
   {
    "file": "data/raw/rdd2022/Japan/train/images/Japan_008721.jpg",
    "s_star": 0.01024,
+   "labelled_boxes": 1,
    "source": {
     "dataset": "RDD2022",
     "licence": "CC BY 4.0",
@@ -14,24 +15,7 @@
   {
    "file": "data/raw/rdd2022/Japan/train/images/Japan_009196.jpg",
    "s_star": 0.02411,
-   "source": {
-    "dataset": "RDD2022",
-    "licence": "CC BY 4.0",
-    "drawn": true
-   }
-  },
-  {
-   "file": "data/raw/rdd2022/Japan/train/images/Japan_011955.jpg",
-   "s_star": 0.0351,
-   "source": {
-    "dataset": "RDD2022",
-    "licence": "CC BY 4.0",
-    "drawn": true
-   }
-  },
-  {
-   "file": "data/raw/rdd2022/Japan/train/images/Japan_005869.jpg",
-   "s_star": 0.07037,
+   "labelled_boxes": 1,
    "source": {
     "dataset": "RDD2022",
     "licence": "CC BY 4.0",
@@ -59,26 +43,7 @@
     "licence": "CC BY 4.0",
     "drawn": true
    }
-  },
-  {
-   "file": "data/garbage_litter/images/train/taco_0469.jpg",
-   "kind": "litter",
-   "s_star": 0.74787,
-   "source": {
-    "dataset": "TACO",
-    "licence": "CC BY 4.0",
-    "drawn": true
-   }
-  },
-  {
-   "file": "data/garbage_litter/images/train/taco_0619.jpg",
-   "kind": "litter",
-   "s_star": 0.74678,
-   "source": {
-    "dataset": "TACO",
-    "licence": "CC BY 4.0",
-    "drawn": true
-   }
   }
- ]
+ ],
+ "passed_skipped_licence": []
 }

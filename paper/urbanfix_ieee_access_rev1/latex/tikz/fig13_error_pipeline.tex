@@ -1,0 +1,26 @@
+% Fig. 13 (top): how each photo of the error analysis is scored and selected.
+% Drawn from ai_model/scripts/score_images.py, complaint_eval.py and error_examples.py.
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=markink, rounded corners=1.5pt, align=center, inner sep=3pt, text width=#1, minimum height=10mm},
+  box/.default=27mm,
+  arr/.style={-{Latex[length=1.6mm]}, markink, line width=0.5pt},
+]
+\node[box=30mm] (in) at (0,0) {Test photo $x$ of category $k$:\\valid, wrong-category\\or unrelated (COCO)};
+\node[box, fill=teal!8] (f) at (3.55,0) {Deployed model $f_k$\\(YOLOv8n): boxes $b_j$\\with confidences $s_j$};
+\node[box, fill=teal!8] (s) at (6.85,0) {Photo score $s^{*}$:\\highest confidence\\(Eq.~\ref{eq:sstar})};
+\node[diamond, draw=markink, fill=teal!8, aspect=2.2, inner sep=1pt] (d) at (9.75,0) {$s^{*}\ge\tau_k$?};
+\draw[arr] (in) -- (f);
+\draw[arr] (f) -- (s);
+\draw[arr] (s) -- (d);
+\node[box=34mm, draw=red!60!black] (fl) at (13.3,0.62) {no: flagged for review ($r=1$)};
+\node[box=34mm, draw=green!45!black] (ps) at (13.3,-0.62) {yes: passed, no flag ($r=0$)};
+\draw[arr, red!60!black] (d.north) |- (fl.west);
+\draw[arr, green!45!black] (d.south) |- (ps.west);
+\node[box=34mm, draw=markline, fill=gray!6, minimum height=8mm] (err1) at (17.4,0.62)
+  {error if the photo is valid:\\(a), (b), (e), (f), (i), (j)};
+\node[box=34mm, draw=markline, fill=gray!6, minimum height=8mm] (err2) at (17.4,-0.62)
+  {error if the photo is invalid:\\(c), (d), (g), (h), (k), (l)};
+\draw[arr] (fl) -- (err1);
+\draw[arr] (ps) -- (err2);
+\end{tikzpicture}

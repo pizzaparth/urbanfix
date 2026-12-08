@@ -10,7 +10,7 @@ Writes latex/figs/:
                    without Indian training photos (A11)
   fig_curves.pdf   validation mAP50 per epoch of the deployed models (from
                    ai_model/results/train/curves/*.csv)
-  fig_errors.jpg   the error-analysis sheets of the deployed models (A6), stacked
+  fig_errors.jpg   the error-analysis sheets of the deployed models (A6), one row per category, lettered
   fig05.pdf        every reachable questionnaire score per weight profile, read from
                    backend/constants/questionnaires.js and backend/utils/urgency.js (needs Node.js)
   fig10.jpg        (only with --examples) one detection per category on a test
@@ -152,24 +152,42 @@ def fig_scores() -> None:
 
 
 def fig_errors() -> None:
+    """Stack the error sheets of the deployed models: one row per category, tiles lettered (a) to (l)."""
     from PIL import Image, ImageDraw, ImageFont
 
     sheets = [("pothole_india", "Pothole"), ("garbage_litter", "Litter"), ("graffiti", "Graffiti")]
     ims = [Image.open(AI / "results" / "figures" / f"errors_{f}.jpg").convert("RGB") for f, _ in sheets]
-    pad = 44
-    out = Image.new("RGB", (ims[0].width + pad, sum(i.height for i in ims) + 8 * (len(ims) - 1)), "white")
-    y = 0
-    font = None
+    serif = sans = None
     for p in ("/System/Library/Fonts/Supplemental/Times New Roman.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"):
         if Path(p).exists():
-            font = ImageFont.truetype(p, 30)
+            serif = ImageFont.truetype(p, 30)
             break
+    for p in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        if Path(p).exists():
+            sans = ImageFont.truetype(p, 22)
+            break
+    pad, head, gap = 44, 40, 8
+    w = ims[0].width
+    tile = ims[0].height  # sheets are one row of square tiles
+    n = w // tile
+    out = Image.new("RGB", (w + pad, head + sum(i.height for i in ims) + gap * (len(ims) - 1)), "white")
+    d = ImageDraw.Draw(out)
+    half = n // 2 * tile
+    d.text((pad + half // 2, head // 2), "Flagged: valid photos, lowest s*", fill=(30, 130, 50), font=sans, anchor="mm")
+    d.text((pad + half + half // 2, head // 2), "Passed: invalid photos, highest s*", fill=(190, 30, 30), font=sans, anchor="mm")
+    y = head
+    letter = iter("abcdefghijkl")
     for im, (_, lab) in zip(ims, sheets):
         out.paste(im, (pad, y))
         txt = Image.new("RGB", (im.height, pad), "white")
-        ImageDraw.Draw(txt).text((im.height // 2, pad // 2), lab, fill="black", font=font, anchor="mm")
+        ImageDraw.Draw(txt).text((im.height // 2, pad // 2), lab, fill="black", font=serif, anchor="mm")
         out.paste(txt.rotate(90, expand=True), (0, y))
-        y += im.height + 8
+        for k in range(n):
+            x0 = pad + k * tile + 4
+            d.rectangle((x0, y + 2, x0 + 38, y + 30), fill="white")
+            d.text((x0 + 19, y + 16), f"({next(letter)})", fill="black", font=sans, anchor="mm")
+        y += im.height + gap
+    d.line((pad + half, 4, pad + half, out.height - 4), fill=(150, 150, 150), width=2)
     out.save(FIGS / "fig_errors.jpg", quality=90)
 
 

@@ -47,10 +47,11 @@ for the training data and its attribution.
 | `ai_model/results/figures/errors_*.jpg` | RDD2022 (Japan, India), TACO and STORM photos | CC BY 4.0 (sources above) |
 | `ai_model/results/figures/errors_graffiti.jpg` | COCO 2017 val id 80153, Flickr photo 5650798989 (https://www.flickr.com/photo.gne?id=5650798989) | CC BY 2.0 |
 
-`ai_model/scripts/error_examples.py` draws a COCO photo only when its licence is
-CC BY, "no known copyright restrictions" or US Government work. Other COCO photos
-among the worst four are shown as a grey tile with their COCO id. Each figure's
-`.json` file lists every photo with its dataset and licence.
+`ai_model/scripts/error_examples.py` picks a COCO photo only when its licence is
+CC BY, "no known copyright restrictions" or US Government work. COCO photos under
+other licences are skipped, so they never appear in a figure; each figure's `.json`
+file lists every photo shown with its dataset and licence, and under
+`passed_skipped_licence` the skipped COCO photos that scored higher, by COCO id.
 
 ## Test fixture
 

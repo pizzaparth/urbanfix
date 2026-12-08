@@ -5,6 +5,7 @@
   {
    "file": "data/raw/rdd2022/Japan/train/images/Japan_011944.jpg",
    "s_star": 0.00426,
+   "labelled_boxes": 1,
    "source": {
     "dataset": "RDD2022",
     "licence": "CC BY 4.0",
@@ -14,24 +15,7 @@
   {
    "file": "data/raw/rdd2022/India/train/images/India_008789.jpg",
    "s_star": 0.00483,
-   "source": {
-    "dataset": "RDD2022",
-    "licence": "CC BY 4.0",
-    "drawn": true
-   }
-  },
-  {
-   "file": "data/raw/rdd2022/India/train/images/India_003063.jpg",
-   "s_star": 0.01659,
-   "source": {
-    "dataset": "RDD2022",
-    "licence": "CC BY 4.0",
-    "drawn": true
-   }
-  },
-  {
-   "file": "data/raw/rdd2022/Japan/train/images/Japan_002280.jpg",
-   "s_star": 0.01893,
+   "labelled_boxes": 1,
    "source": {
     "dataset": "RDD2022",
     "licence": "CC BY 4.0",
@@ -51,17 +35,6 @@
    }
   },
   {
-   "file": "data/raw/coco_val2017/000000104603.jpg",
-   "kind": "unrelated",
-   "s_star": 0.76212,
-   "source": {
-    "dataset": "COCO 2017 val",
-    "coco_id": 104603,
-    "licence": "CC BY-NC-ND 2.0",
-    "drawn": false
-   }
-  },
-  {
    "file": "data/garbage_litter/images/train/taco_0091.jpg",
    "kind": "litter",
    "s_star": 0.75684,
@@ -70,15 +43,18 @@
     "licence": "CC BY 4.0",
     "drawn": true
    }
-  },
+  }
+ ],
+ "passed_skipped_licence": [
   {
-   "file": "data/graffiti/images/val/IMG_20180811_083958.jpg",
-   "kind": "graffiti",
-   "s_star": 0.68537,
+   "file": "data/raw/coco_val2017/000000104603.jpg",
+   "kind": "unrelated",
+   "s_star": 0.76212,
    "source": {
-    "dataset": "STORM graffiti",
-    "licence": "CC BY 4.0",
-    "drawn": true
+    "dataset": "COCO 2017 val",
+    "coco_id": 104603,
+    "licence": "CC BY-NC-ND 2.0",
+    "drawn": false
    }
   }
  ]
