@@ -18,6 +18,7 @@ abstract: >-
 license: MIT
 version: "1.0.2"
 date-released: "2026-12-10"
+doi: "10.5281/zenodo.25037883"
 repository-code: "https://github.com/pizzaparth/urbanfix"
 authors:
   - family-names: Pancholi

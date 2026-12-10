@@ -12,6 +12,7 @@
   <img src="https://img.shields.io/badge/MongoDB-8-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB">
   <img src="https://img.shields.io/badge/Ultralytics-YOLOv8-111F68?style=flat-square" alt="YOLOv8">
   <img src="https://img.shields.io/badge/PyTorch-2.14-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch 2.14">
+  <a href="https://doi.org/10.5281/zenodo.25037883"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25037883-1682D4?style=flat-square" alt="DOI 10.5281/zenodo.25037883"></a>
 </p>
 
 </div>
@@ -338,7 +339,7 @@ Retraining needs the datasets and a GPU. The free route (laptop plus Google Cola
 
 ## Licence and citation
 
-The source code is released under the [MIT licence](./LICENSE). The model weights in `ai_model/weights/` are fine-tuned from Ultralytics' pretrained weights and are released under AGPL-3.0 ([`ai_model/weights/README.md`](./ai_model/weights/README.md)). Datasets are not redistributed, and photos inside figures keep their own licences ([`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)). To cite this software, use [`CITATION.cff`](./CITATION.cff).
+The source code is released under the [MIT licence](./LICENSE). The model weights in `ai_model/weights/` are fine-tuned from Ultralytics' pretrained weights and are released under AGPL-3.0 ([`ai_model/weights/README.md`](./ai_model/weights/README.md)). Datasets are not redistributed, and photos inside figures keep their own licences ([`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)). Release v1.0.2, the version described in the IEEE Access paper, is archived on Zenodo with DOI [10.5281/zenodo.25037883](https://doi.org/10.5281/zenodo.25037883). To cite this software, use [`CITATION.cff`](./CITATION.cff).
 
 ## Authors
 
