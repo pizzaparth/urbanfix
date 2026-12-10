@@ -253,58 +253,130 @@ def fig_examples() -> None:
 
 
 def fig_graphical_abstract() -> None:
-    """Graphical abstract: report, AI screening, triage, publish, plus test mAP50 with CIs.
+    """Graphical abstract of the revision: the closed complaint loop with AI-assisted photo triage,
+    and the complaint-level screening results at tau_k.
 
-    Built from fig10.jpg (run with --examples first) and the eval result files.
+    Built from fig10.jpg (run with --examples first), the complaint result files and the
+    geography numbers in latex/generated/numbers.tex (run build_paper_data.py first).
     """
+    import re
+
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
     from PIL import Image
 
+    FONT = "DejaVu Sans"
     sheet = Image.open(FIGS / "fig10.jpg").convert("RGB")
     H = 470  # panel height used by fig_examples
     src = json.loads((GEN / "fig10_sources.json").read_text())
-    # Panel widths: the three detection tiles, then three screens of equal width.
     widths = []
     for cat in DEPLOYED:
         im = Image.open(AI / src[cat]["file"])
         widths.append(round(im.width * H / im.height))
+    dets, x = {}, 0
+    for cat, w in zip(DEPLOYED, widths):
+        dets[cat] = sheet.crop((x, 0, x + w, H))
+        x += w + 14
     x0 = sum(widths) + 14 * 3
     sw = (sheet.width - x0) / 3
-    report = sheet.crop((round(x0), 0, round(x0 + sw), H))
-    triage = sheet.crop((round(x0 + 2 * sw), 0, round(x0 + 3 * sw), H))
-    registry = sheet.crop((round(x0 + sw), 0, round(x0 + 2 * sw), H))
-    gx = widths[0] + widths[1] + 28  # the graffiti panel: its boxes are visible at this size
-    ai = sheet.crop((gx, 0, gx + widths[2], H))
+    report, registry, triage = (sheet.crop((round(x0 + i * sw), 0, round(x0 + (i + 1) * sw), H)) for i in range(3))
+
     fig = plt.figure(figsize=(6.6, 2.95), dpi=200)
-    fig.text(0.02, 0.93, "UrbanFix: from a citizen's photo to a verified public record", fontsize=10.5,
-             family="DejaVu Sans", weight="bold", color=INK)
-    steps = [(report, "1 Report"), (ai, "2 AI screening"), (triage, "3 Triage"), (registry, "4 Publish")]
-    x = 0.02
-    for im, lab in steps:
-        w = 0.135 * im.width / im.height * (2.95 / 6.6) * 2.25
-        w = min(max(w, 0.10), 0.17)
-        ax = fig.add_axes([x, 0.2, w, 0.66])
+    fig.text(0.015, 0.93, "UrbanFix: a closed-loop civic complaint platform with AI-assisted photo triage",
+             fontsize=9.5, family=FONT, weight="bold", color=INK)
+
+    def image(im, x, y, h):
+        w = h * im.width / im.height * 2.95 / 6.6
+        ax = fig.add_axes([x, y, w, h])
         ax.imshow(im)
         ax.set_axis_off()
-        fig.text(x + w / 2, 0.13, lab, ha="center", fontsize=8, family="DejaVu Sans")
-        x += w + 0.018
-    ax = fig.add_axes([0.72, 0.3, 0.26, 0.5])
+        return w
+
+    def arrow(x1, x2, y=0.55):
+        fig.add_artist(FancyArrowPatch((x1, y), (x2, y), transform=fig.transFigure, arrowstyle="-|>",
+                                       mutation_scale=7, lw=0.8, color=INK))
+
+    def label(x, title, sub, col=INK):
+        fig.text(x, 0.29, title, ha="center", fontsize=6.6, family=FONT, weight="bold", color=col)
+        fig.text(x, 0.245, sub, ha="center", va="top", fontsize=5.6, family=FONT, color="#333333", linespacing=1.15)
+
+    top, h = 0.35, 0.45
+    x, gap, centres = 0.015, 0.026, []
+    w = image(report, x, top, h)
+    label(x + w / 2, "1 Report", "no account,\nemail code")
+    centres.append(x + w / 2)
+    arrow(x + w + 0.003, x + w + gap - 0.003)
+    x += w + gap
+    # AI screening: the three deployed models, stacked
+    hh = (h - 0.02) / 3
+    ws = [hh * im.width / im.height * 2.95 / 6.6 for im in dets.values()]
+    wmax = max(ws)
+    for k, (cat, im) in enumerate(dets.items()):
+        image(im, x + (wmax - ws[k]) / 2, top + h - (k + 1) * hh - k * 0.01, hh)
+    fig.add_artist(FancyBboxPatch((x - 0.004, top - 0.01), wmax + 0.008, h + 0.02, transform=fig.transFigure,
+                                  boxstyle="round,pad=0,rounding_size=0.008", fill=False, ec="#13747D", lw=0.8))
+    label(x + wmax / 2, "2 AI screening", "YOLOv8n per\ncategory; if\n$s^*<\\tau_k$: flag,\nnever reject",
+          "#13747D")
+    arrow(x + wmax + 0.006, x + wmax + gap - 0.003)
+    x += wmax + gap
+    w = image(triage, x, top, h)
+    label(x + w / 2, "3 Triage", "supervisor\ndecides;\ntraceable\nurgency")
+    arrow(x + w + 0.003, x + w + gap - 0.003)
+    x += w + gap
+    bw = 0.085
+    fig.add_artist(FancyBboxPatch((x, top + 0.07), bw, h - 0.14, transform=fig.transFigure,
+                                  boxstyle="round,pad=0,rounding_size=0.01", fc="#F3EBDD", ec=GOLD, lw=0.8))
+    fig.text(x + bw / 2, top + h / 2, "ward-level\nassignment\n\nrepair with\nphoto proof\n\nreceipt on\nclosure",
+             ha="center", va="center", fontsize=5.6, family=FONT, color="#333333", linespacing=1.1)
+    label(x + bw / 2, "4 Repair", "workflow\nenforced on\nthe server")
+    arrow(x + bw + 0.003, x + bw + gap - 0.003)
+    x += bw + gap
+    w = image(registry, x, top, h)
+    label(x + w / 2, "5 Publish", "registry\nwithout filer\nidentity")
+    centres.append(x + w / 2)
+    xr = x + w
+    # loop back: the citizen follows the same record from filing to closure
+    yl = top + h + 0.035
+    fig.add_artist(FancyArrowPatch((centres[1], top + h + 0.005), (centres[1], yl), transform=fig.transFigure,
+                                   arrowstyle="-", lw=0.7, color=GREY, ls="--"))
+    fig.add_artist(FancyArrowPatch((centres[1], yl), (centres[0], yl), transform=fig.transFigure,
+                                   arrowstyle="-", lw=0.7, color=GREY, ls="--"))
+    fig.add_artist(FancyArrowPatch((centres[0], yl), (centres[0], top + h + 0.005), transform=fig.transFigure,
+                                   arrowstyle="-|>", mutation_scale=6, lw=0.7, color=GREY))
+    fig.text((centres[0] + centres[1]) / 2, yl + 0.012, "closed loop: the citizen tracks the same record to closure",
+             ha="center", fontsize=5.8, family=FONT, color=GREY, style="italic", backgroundcolor="white")
+
+    # Results: complaint-level screening at tau_k, from the complaint result files
+    ax = fig.add_axes([xr + 0.085, 0.33, 0.975 - xr - 0.085, 0.44])
     cats = list(DEPLOYED)
-    vals, lo, hi = [], [], []
-    for cat in cats:
-        mp = json.loads((AI / "results" / "eval" / f"{DEPLOYED[cat]}.json").read_text())["sets"]["test"]["box"]["mAP50"]
-        vals.append(mp["value"]); lo.append(mp["value"] - mp["ci95"][0]); hi.append(mp["ci95"][1] - mp["value"])
-    y = list(range(len(cats)))[::-1]
-    ax.barh(y, vals, xerr=[lo, hi], color=INK, height=0.55, error_kw={"lw": 0.7, "capsize": 2})
-    for yi, v in zip(y, vals):
-        ax.text(1.0, yi, f"{v:.3f}", va="center", ha="right", fontsize=7.5, family="DejaVu Sans")
-    ax.set_yticks(y, [TITLE[c] for c in cats], fontsize=7.5, family="DejaVu Sans")
-    ax.set_xlim(0, 1)
-    ax.set_xticks([])
-    ax.spines["bottom"].set_visible(False)
-    ax.set_title("Test box mAP50 (95% CI)", fontsize=8, family="DejaVu Sans", loc="left")
-    fig.text(0.72, 0.2, "Flags for review, never rejects", fontsize=7, family="DejaVu Sans")
-    fig.text(0.02, 0.03, "Server-enforced workflow, photo proof of repair, pseudonymised research data (k = 5)",
-             fontsize=8, family="DejaVu Sans", color="#333333")
+    rows = [json.loads((AI / "results" / "complaints" / f"{DEPLOYED[c]}.json").read_text()) for c in cats]
+    series = [("valid_false_flag", "valid complaints flagged", "#13747D"),
+              ("unrelated_false_pass", "unrelated complaints passed", RED)]
+    bh = 0.36
+    for j, (key, lab, col) in enumerate(series):
+        ys = [len(cats) - 1 - i + (0.2 if j == 0 else -0.2) for i in range(len(cats))]
+        v = [100 * r["test"][key]["rate"] for r in rows]
+        lo = [vi - 100 * r["test"][key]["ci95"][0] for vi, r in zip(v, rows)]
+        hi = [100 * r["test"][key]["ci95"][1] - vi for vi, r in zip(v, rows)]
+        ax.barh(ys, v, xerr=[lo, hi], height=bh, color=col, label=lab, error_kw={"lw": 0.5, "capsize": 1.5})
+        for yi, vi, hii in zip(ys, v, hi):
+            ax.text(vi + hii + 1.5, yi, f"{vi:.1f} %", va="center", fontsize=5.6, family=FONT)
+    ax.set_yticks(range(len(cats))[::-1], [f"{TITLE[c]}\n$\\tau$ = {r['tau']}" for c, r in zip(cats, rows)],
+                  fontsize=6, family=FONT)
+    ax.set_xlim(0, 60)
+    ax.tick_params(axis="x", labelsize=5.5, length=2)
+    ax.set_xlabel("% of synthetic complaints (95 % CI)", fontsize=5.6, family=FONT)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.legend(prop={"family": FONT, "size": 5.4}, frameon=False, loc="lower right", bbox_to_anchor=(1.0, 1.0),
+              handlelength=1, borderaxespad=0.2)
+    fig.text(xr + 0.035, 0.885, "Screening at $\\tau_k$, test photos", fontsize=7, family=FONT, weight="bold", color=INK)
+    nums = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^}]*)\}", (GEN / "numbers.tex").read_text()))
+    fig.text(xr + 0.035, 0.14, f"Indian road photos added to training: valid Indian pothole complaints flagged "
+             f"{nums['nGeoIndiaFlagNo']} % \u2192 {nums['nGeoIndiaFlagWith']} %", fontsize=5.6, family=FONT,
+             color="#333333", wrap=True)
+    fig.text(0.015, 0.03, "Research data: pseudonymised, quarter-level, classes smaller than five withheld.   "
+             "Open source: code, weights, splits and results in release v1.0.1.",
+             fontsize=6, family=FONT, color="#333333")
     out = LATEX.parent / "graphical_abstract"
     out.mkdir(exist_ok=True)
     fig.savefig(out / "gagraphic.png", dpi=200)

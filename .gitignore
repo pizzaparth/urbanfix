@@ -82,3 +82,7 @@ paper/urbanfix_ieee_access_rev1/template/
 # Peer review material: kept local, never published
 feedback/
 response/
+
+# Resubmission bundle (holds the private response letter and IEEE template files)
+paper/urbanfix_ieee_access_rev1/submission/
+paper/UrbanFix_IEEE_Access_rev1_submission.zip
